@@ -1,0 +1,14 @@
+# Apache (cPanel): the site is a set of ready pages (one folder per page, written by `npm run build`) plus the React app.
+DirectoryIndex index.html
+Options -Indexes
+
+# Screens drawn only by the app (admin) are served by the app shell with a normal 200.
+RewriteEngine On
+RewriteRule ^admin-dashboard(/.*)?$ /app.html [L]
+
+# Any other address that is not a built page or file answers 404, and still shows the app's own "not found" screen.
+ErrorDocument 404 /app.html
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript application/json image/svg+xml
+</IfModule>

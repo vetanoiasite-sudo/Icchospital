@@ -1,0 +1,33 @@
+{
+  "name": "seo-module",
+  "version": "1.0.0",
+  "description": "SEO, GEO and AEO for any website: per-page head and structured data, crawler-readable pages at build time, robots.txt, sitemap, llms.txt, an admin screen with Yoast-style checks and a live audit.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/core/index.js",
+    "./core/*": "./src/core/*",
+    "./react/SeoAdmin": "./src/react/SeoAdmin.jsx",
+    "./react/SeoHead": "./src/react/SeoHead.jsx",
+    "./react/seo-admin.css": "./src/react/seo-admin.css",
+    "./build": "./src/build/prerender.mjs",
+    "./node": "./backend/node/seo-routes.mjs"
+  },
+  "bin": {
+    "seo-prerender": "./src/build/cli.mjs"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

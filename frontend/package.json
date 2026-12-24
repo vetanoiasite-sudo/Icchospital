@@ -1,0 +1,24 @@
+{
+  "name": "icc-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run seo:data && vite build && node seo-module/src/build/cli.mjs --config src/seo.config.js --dist dist",
+    "preview": "vite preview",
+    "seo:data": "node scripts/export-seo-data.mjs",
+    "build:plain": "vite build",
+    "seo:test": "node seo-module/test/smoke.mjs"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

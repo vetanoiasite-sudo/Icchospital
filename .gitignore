@@ -1,0 +1,18 @@
+node_modules/
+frontend/dist/
+backend/.env
+backend/uploads/.ratelimit/
+frontend/.env
+.mysql/
+
+# deployment artifacts / secrets / generated
+.vercel/
+deploy/demo/
+deploy/icc_app.sql
+deploy/SEO-Module-PHP.zip
+deploy/cpanel/public_html/
+deploy/cpanel/*.tar
+deploy/cpanel/*.tar.gz
+deploy/cpanel/database.sql
+deploy/cpanel/ADMIN-LOGIN-PRIVATE.txt
+*.log
