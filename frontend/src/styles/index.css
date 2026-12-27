@@ -1100,3 +1100,17 @@ a.service-card:hover .service-more, a.service-card:focus-visible .service-more {
 .spec-doctors .doctor-spec { font-size: 14px; }
 @media (max-width: 1100px) { .spec-doctors .doctor-grid { gap: 40px 24px; } .spec-doctors .doctor-card { flex-basis: 280px; width: 280px; } }
 @media (max-width: 700px) { .spec-tab { padding: 9px 14px; font-size: 14px; } .spec-doctors .doctor-grid { gap: 36px 16px; } .spec-doctors .doctor-card { flex-basis: 270px; width: 270px; } }
+
+/* Doctor cards: tidy button pair — "حجز استشارة" solid, "عرض الملف" soft with an arrow */
+.doctor-card .doctor-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: 10px; padding: 10px 18px; font-size: 15px; font-weight: 700; border-radius: 999px; line-height: 1.2; }
+.doctor-card .doctor-btn-fill { box-shadow: 0 6px 16px rgba(15, 44, 76, .22); }
+.doctor-card .doctor-btn:not(.doctor-btn-fill) { background: #E7F6FF; border: 1.5px solid #E7F6FF; color: var(--navy); }
+.doctor-card .doctor-btn:not(.doctor-btn-fill)::after { content: "←"; font-weight: 700; transition: transform .25s; }
+.doctor-card .doctor-btn:not(.doctor-btn-fill):hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.doctor-card .doctor-btn:not(.doctor-btn-fill):hover::after { transform: translateX(-4px); }
+.doctor-card .doctor-btn-fill:hover { transform: translateY(-1px); }
+@media (max-width: 420px) { .doctor-card .doctor-btn { min-height: 44px; font-size: 14px; } }
+
+/* keep "عرض الملف" on the same line across a row: cards without a booking button reserve the space of one */
+.doctor-card.no-book { padding-bottom: 58px; }
+@media (max-width: 420px) { .doctor-card.no-book { padding-bottom: 54px; } }
