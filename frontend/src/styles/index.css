@@ -1083,3 +1083,20 @@ a.service-card:hover .service-more, a.service-card:focus-visible .service-more {
 @media (min-width: 961px) { .main-nav { margin-inline-start: clamp(14px, 1.9vw, 28px); }
   .brand, .brand img { flex-shrink: 0; }
   .header-info, .header-info * { white-space: nowrap; } }
+
+/* Departments page: doctors by specialty */
+.spec-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 8px 0 32px; }
+.spec-tab { border: 1.5px solid var(--border); background: #fff; color: var(--navy); border-radius: 999px; padding: 10px 20px; font: 700 15px/1 'Almarai', sans-serif; cursor: pointer; transition: .2s; display: inline-flex; gap: 8px; align-items: center; }
+.spec-tab span { background: var(--sky, #E7F6FF); color: var(--blue); border-radius: 999px; padding: 3px 9px; font-size: 12px; }
+.spec-tab:hover { border-color: var(--blue); }
+.spec-tab.is-active { background: var(--blue); border-color: var(--blue); color: #fff; }
+.spec-tab.is-active span { background: rgba(255, 255, 255, .22); color: #fff; }
+.spec-doctors { scroll-margin-top: 110px; }
+/* نفس مقاس كروت الرئيسية: 5 في الصف (لحد 270px) والكروت في النص */
+.spec-doctors .doctor-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px 28px; max-width: none; margin-inline: 0; }
+.spec-doctors .doctor-card { flex: 0 0 min(270px, calc((100% - 112px) / 5)); width: min(270px, calc((100% - 112px) / 5)); }
+.spec-doctors .doctor-photo { width: 100%; }
+.spec-doctors .doctor-card h3 { font-size: 18px; margin-bottom: 8px; }
+.spec-doctors .doctor-spec { font-size: 14px; }
+@media (max-width: 1100px) { .spec-doctors .doctor-grid { gap: 40px 24px; } .spec-doctors .doctor-card { flex-basis: 280px; width: 280px; } }
+@media (max-width: 700px) { .spec-tab { padding: 9px 14px; font-size: 14px; } .spec-doctors .doctor-grid { gap: 36px 16px; } .spec-doctors .doctor-card { flex-basis: 270px; width: 270px; } }

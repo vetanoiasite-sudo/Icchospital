@@ -90,6 +90,7 @@ CREATE TABLE doctors (
   sections          JSON NULL,       -- [{title,items[]}]
   seo_description   VARCHAR(500) NULL,
   featured          TINYINT(1) NOT NULL DEFAULT 0,   -- shown in the home page team section
+  book_enabled      TINYINT(1) NOT NULL DEFAULT 1,   -- show the "book a consultation" button for this doctor
   featured_order    INT NOT NULL DEFAULT 0,          -- order inside the home page team section (1 = first)
   status            ENUM('publish','draft') NOT NULL DEFAULT 'publish',
   position          INT NOT NULL DEFAULT 0,

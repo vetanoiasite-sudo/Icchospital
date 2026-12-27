@@ -4,7 +4,7 @@ declare(strict_types=1);
 final class Doctor extends Model
 {
     protected static string $table = 'doctors';
-    protected static array $columns = ['slug', 'name', 'specialty_summary', 'image', 'profile_image', 'avatar_image', 'bio', 'stats', 'sections', 'seo_description', 'featured', 'featured_order', 'status', 'position', 'published_at'];
+    protected static array $columns = ['slug', 'name', 'specialty_summary', 'image', 'profile_image', 'avatar_image', 'bio', 'stats', 'sections', 'seo_description', 'featured', 'featured_order', 'book_enabled', 'status', 'position', 'published_at'];
     protected static array $json = ['stats', 'sections'];
     protected static string $orderBy = 'position ASC, id ASC';
 
@@ -34,7 +34,7 @@ final class Doctor extends Model
         $total = (int) $st->fetchColumn();
 
         $offset = max(0, ($page - 1) * $perPage);
-        $st = $db->prepare("SELECT d.id, d.slug, d.name, d.specialty_summary, d.image, d.featured, d.status
+        $st = $db->prepare("SELECT d.id, d.slug, d.name, d.specialty_summary, d.image, d.featured, d.book_enabled, d.status
                             FROM doctors d WHERE {$w} ORDER BY d.position ASC, d.id ASC LIMIT " . (int) $perPage . ' OFFSET ' . (int) $offset);
         $st->execute($args);
         $rows = $st->fetchAll();
@@ -57,7 +57,7 @@ final class Doctor extends Model
 
     public static function featured(int $limit = 4): array
     {
-        $rows = Database::pdo()->query("SELECT id, slug, name, specialty_summary, image FROM doctors
+        $rows = Database::pdo()->query("SELECT id, slug, name, specialty_summary, image, book_enabled FROM doctors
             WHERE status = 'publish' AND featured = 1 ORDER BY (featured_order = 0), featured_order, position, id LIMIT " . (int) $limit)->fetchAll();
         return $rows;
     }

@@ -33,7 +33,12 @@ export default function HomeDoctors() {
   if (!all) return <p>...</p>;
 
   const move = (i, d) => setSel((a) => { const b = [...a]; const j = i + d; if (j < 0 || j >= b.length) return a; [b[i], b[j]] = [b[j], b[i]]; return b; });
-  const toFirst = (i) => setSel((a) => [a[i], ...a.filter((_, x) => x !== i)]);
+  // move the doctor at index i to the 1-based position n (clamped to the list)
+  const moveTo = (i, n) => setSel((a) => {
+    const to = Math.min(Math.max(parseInt(n, 10) || 1, 1), a.length) - 1;
+    if (to === i) return a;
+    const b = [...a]; const [x] = b.splice(i, 1); b.splice(to, 0, x); return b;
+  });
   const add = (id) => setSel((a) => (a.includes(id) ? a : [...a, id]));
   const remove = (id) => setSel((a) => a.filter((x) => x !== id));
 
@@ -79,7 +84,12 @@ export default function HomeDoctors() {
                   <small>{d.specialty_summary}</small>
                   <div className="adm-hd-tools">
                     <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="يمين (أبكر)" title="حرّكه يمين">→</button>
-                    <button type="button" onClick={() => toFirst(i)} disabled={i === 0} aria-label="الأول" title="خليه الأول">⇥ الأول</button>
+                    <label className="adm-pos" title="اكتب رقم المكان واضغط Enter">
+                      <span>رقم</span>
+                      <input key={`${id}-${i}`} type="number" min="1" max={sel.length} defaultValue={i + 1} aria-label="ترتيب الطبيب"
+                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); moveTo(i, e.currentTarget.value); } }}
+                        onBlur={(e) => moveTo(i, e.currentTarget.value)} />
+                    </label>
                     <button type="button" onClick={() => move(i, 1)} disabled={i === sel.length - 1} aria-label="شمال (أبعد)" title="حرّكه شمال">←</button>
                     <button type="button" className="danger" onClick={() => remove(id)} aria-label="إزالة" title="إزالة من الرئيسية">✕</button>
                   </div>

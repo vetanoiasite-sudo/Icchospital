@@ -160,6 +160,27 @@ final class AdminController
         return $this->homeDoctors($r);
     }
 
+    /** Specialties, every doctor, and which doctors belong to each specialty. */
+    public function specialtyDoctors(Request $r): array
+    {
+        $db = Database::pdo();
+        return [
+            'specialties' => $db->query('SELECT id, slug, name FROM specialties ORDER BY position, name')->fetchAll(),
+            'doctors' => $db->query('SELECT id, slug, name, specialty_summary, image, avatar_image, status FROM doctors ORDER BY position, id')->fetchAll(),
+            'selection' => (object) Specialty::selection(),
+        ];
+    }
+
+    public function saveSpecialtyDoctors(Request $r): array
+    {
+        $sel = $r->input('selection', []);
+        if (!is_array($sel)) {
+            throw new HttpException(422, 'selection must be an object');
+        }
+        Specialty::saveDoctors($sel);
+        return $this->specialtyDoctors($r);
+    }
+
     public function menus(Request $r): array
     {
         return Menu::all();
@@ -210,17 +231,19 @@ final class AdminController
 
     public function settings(Request $r): array
     {
-        return Setting::all();
+        $all = Setting::all();
+        unset($all['specialty_doctor_order']); // managed from "أطباء التخصصات"
+        return $all;
     }
 
     public function saveSettings(Request $r): array
     {
         foreach ($r->all() as $k => $v) {
-            if (is_string($k) && preg_match('/^[a-z0-9_]{1,100}$/', $k)) {
+            if (is_string($k) && $k !== 'specialty_doctor_order' && preg_match('/^[a-z0-9_]{1,100}$/', $k)) {
                 Setting::set($k, $v);
             }
         }
-        return Setting::all();
+        return $this->settings($r);
     }
 
     public function section(Request $r): array

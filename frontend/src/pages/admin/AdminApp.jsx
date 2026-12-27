@@ -11,6 +11,7 @@ import ResourceList from './ResourceList';
 import SettingsEditor from './SettingsEditor';
 import SeoPanel from './SeoPanel';
 import HomeDoctors from './HomeDoctors';
+import SpecialtyDoctors from './SpecialtyDoctors';
 import { useNoIndex } from '../../../seo-module/src/react/SeoHead.jsx';
 import '../../styles/admin.css';
 
@@ -69,6 +70,7 @@ export default function AdminApp() {
         <NavLink to="/admin-dashboard/doctors">الأطباء</NavLink>
         <NavLink to="/admin-dashboard/home-doctors">أطباء الرئيسية ★</NavLink>
         <NavLink to="/admin-dashboard/specialties">التخصصات</NavLink>
+        <NavLink to="/admin-dashboard/specialty-doctors">أطباء التخصصات</NavLink>
         <NavLink to="/admin-dashboard/testimonials">قصص النجاح</NavLink>
         <NavLink to="/admin-dashboard/partners">الشركاء</NavLink>
         <NavLink to="/admin-dashboard/menus">القوائم</NavLink>
@@ -84,6 +86,7 @@ export default function AdminApp() {
           <Route index element={<Dashboard pages={pages} />} />
           <Route path="doctors" element={<DoctorsAdmin />} />
           <Route path="home-doctors" element={<HomeDoctors />} />
+          <Route path="specialty-doctors" element={<SpecialtyDoctors />} />
           <Route path="pages" element={<PagesEditor />} />
           <Route path="pages/:key" element={<PageEditor />} />
           <Route path="menus" element={<MenusEditor />} />

@@ -104,6 +104,7 @@ export default function Departments({ pageKey = 'departments' }) {
           );
         })}
       </div>
+
     </>
   );
 }

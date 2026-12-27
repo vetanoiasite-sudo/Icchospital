@@ -162,6 +162,9 @@ details.adm-panel[open] > summary { margin-bottom: 14px; }
 .adm-hd-tools { display: flex; gap: 4px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
 .adm-hd-tools button { border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 5px 10px; font-size: 14px; min-width: 34px; }
 .adm-hd-tools button:disabled { opacity: .35; } .adm-hd-tools button:not(:disabled):hover { border-color: var(--blue); }
+.adm-pos { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--border); background: #fff; border-radius: 8px; padding: 2px 8px; font-size: 13px; color: var(--muted, #667); }
+.adm-pos input { width: 52px; border: 0; background: transparent; font: 700 15px/1 inherit; text-align: center; padding: 4px 0; color: var(--navy); -moz-appearance: textfield; }
+.adm-pos input:focus { outline: 2px solid var(--blue); border-radius: 6px; }
 .adm-hd-tools .adm-btn { background: var(--red); color: #fff; border: 0; }
 @media (max-width: 1100px) { .adm-hd-grid { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 700px) { .adm-hd-grid { grid-template-columns: repeat(2, 1fr); } }
 
@@ -171,3 +174,5 @@ details.adm-panel[open] > summary { margin-bottom: 14px; }
 .adm-stickybar .adm-secnav-end { flex: 0 0 auto; }
 .adm-stickybar { box-shadow: 0 6px 12px -10px rgba(15,44,76,.35); }
 @media (max-width: 800px) { .adm-stickybar { position: static; } .adm-stickybar .adm-row { width: 100%; } }
+
+.adm-doc em.nobook { inset-inline-end: auto; inset-inline-start: 10px; background: #64748b; }

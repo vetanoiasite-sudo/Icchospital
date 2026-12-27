@@ -49,7 +49,6 @@ const PAGES = [
   { id: 5344, key: 'patient-rights', template: 'content' },
   { id: 2377, key: 'terms', template: 'content' },
   { id: 2378, key: 'privacy', template: 'content' },
-  { id: 2229, key: 'landing-page-final', template: 'landing' },
 ];
 
 // Generic parser for text-heavy Elementor pages -> ordered blocks

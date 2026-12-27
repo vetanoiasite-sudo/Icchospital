@@ -6,6 +6,7 @@ import { useSite } from '../context/SiteContext';
 import PageState from '../components/PageState';
 import PageHero from '../components/PageHero';
 import DoctorCard from '../components/DoctorCard';
+import SpecialtyDoctors from '../components/SpecialtyDoctors';
 import Icon from '../components/Icon';
 import Loader from '../components/Loader';
 
@@ -32,13 +33,14 @@ export default function Doctors({ pageKey = 'doctors' }) {
   }, [text]); // eslint-disable-line
 
   useEffect(() => {
+    if (!q) { setList({ items: [], loading: false }); return undefined; }
     let alive = true;
     setList((l) => ({ ...l, loading: true }));
-    siteApi.doctors({ q: q || undefined, specialty: spec || undefined, per_page: 100 })
+    siteApi.doctors({ q, per_page: 100 })
       .then((r) => alive && setList({ items: r.items, loading: false }))
       .catch(() => alive && setList({ items: [], loading: false, failed: true }));
     return () => { alive = false; };
-  }, [q, spec]);
+  }, [q]);
 
   // "/أطباؤنا#search" (e.g. the home page "browse the whole team" button) lands on the search bar
   useEffect(() => {
@@ -48,11 +50,6 @@ export default function Doctors({ pageKey = 'doctors' }) {
   }, [page, hash]);
 
   const i = s.intro || {};
-  const setSpec = (v) => {
-    const n = new URLSearchParams(params);
-    v ? n.set('specialty', v) : n.delete('specialty');
-    setParams(n, { replace: true });
-  };
   const reset = () => { setText(''); setParams({}, { replace: true }); };
 
   return (
@@ -66,25 +63,22 @@ export default function Doctors({ pageKey = 'doctors' }) {
                   <Icon name="search" size={20} />
                   <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder={i.search_placeholder} aria-label={i.search_placeholder} />
                 </label>
-                <label className="select-box">
-                  <select value={spec} onChange={(e) => setSpec(e.target.value)} aria-label={i.specialty_label}>
-                    <option value="">{i.specialty_label}</option>
-                    {(site?.specialties || []).map((sp) => <option key={sp.id} value={sp.slug}>{sp.name}</option>)}
-                  </select>
-                  <Icon name="chevron" size={18} />
-                </label>
                 <button type="button" className="btn btn-ghost" onClick={reset}>{i.reset}</button>
               </form>
             </div>
-          <section className="section doctors-sec" style={{ paddingTop: 0 }}>
+          <section className="section doctors-sec spec-doctors" style={{ paddingTop: 0 }}>
             <div className="container">
 
-              {list.loading ? <Loader /> : list.items.length === 0 ? (
-                <p className="empty">{i.empty}</p>
+              {q ? (
+                list.loading ? <Loader /> : list.items.length === 0 ? (
+                  <p className="empty">{i.empty}</p>
+                ) : (
+                  <div className="doctor-grid spec-grid">
+                    {list.items.map((d) => <DoctorCard key={d.id} doctor={d} showBook labels={{ book: i.book, view: i.view }} />)}
+                  </div>
+                )
               ) : (
-                <div className="doctor-grid">
-                  {list.items.map((d) => <DoctorCard key={d.id} doctor={d} showBook labels={{ book: i.book, view: i.view }} />)}
-                </div>
+                <SpecialtyDoctors list={page.specialty_doctors} initial={spec} labels={{ book: i.book, view: i.view }} />
               )}
             </div>
           </section>

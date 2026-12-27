@@ -33,6 +33,7 @@ export default function Dashboard({ pages }) {
       <div className="adm-shortcuts">
         <Link to="/admin-dashboard/doctors">تغيير صور الأطباء</Link>
         <Link to="/admin-dashboard/home-doctors">ترتيب أطباء الرئيسية ★</Link>
+        <Link to="/admin-dashboard/specialty-doctors">أطباء التخصصات</Link>
         <Link to="/admin-dashboard/menus">القوائم</Link>
         <Link to="/admin-dashboard/media">مكتبة الصور</Link>
         <Link to="/admin-dashboard/seo">SEO</Link>

@@ -44,6 +44,8 @@ $router->put('/admin/pages/{key}/sections/{section}', [$admin, 'section'], $A);
 $router->post('/admin/upload', [$admin, 'upload'], $A);
 $router->get('/admin/home-doctors', [$admin, 'homeDoctors'], $A);
 $router->put('/admin/home-doctors', [$admin, 'saveHomeDoctors'], $A);
+$router->get('/admin/specialty-doctors', [$admin, 'specialtyDoctors'], $A);
+$router->put('/admin/specialty-doctors', [$admin, 'saveSpecialtyDoctors'], $A);
 $router->get('/admin/stats', [$admin, 'stats'], $A);
 $router->get('/admin/media', [$admin, 'media'], $A);
 $router->delete('/admin/media', [$admin, 'mediaDelete'], $A);

@@ -12,7 +12,7 @@ export default function QuickBook({ labels }) {
   const [date, setDate] = useState('');
 
   useEffect(() => {
-    siteApi.doctors({ specialty: spec || undefined, per_page: 100 }).then((r) => setDoctors(r.items)).catch(() => {});
+    siteApi.doctors({ specialty: spec || undefined, per_page: 100 }).then((r) => setDoctors(r.items.filter((d) => Number(d.book_enabled ?? 1) !== 0))).catch(() => {});
     setDocId('');
   }, [spec]);
 

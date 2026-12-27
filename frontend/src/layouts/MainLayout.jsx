@@ -17,7 +17,7 @@ export default function MainLayout() {
   const saved = useSavedSeo();
   useEffect(() => { window.scrollTo({ top: 0 }); }, [pathname]);
   useReveal(pathname);
-  const isHome = pathname === '/' || pathname === '/landing-page-final';
+  const isHome = pathname === '/';
   return (
     <div className={`app ${isHome ? 'is-home' : 'is-inner'}`}>
       <a className="skip-link" href="#main">تخطي إلى المحتوى</a>

@@ -53,7 +53,7 @@ export default function DoctorDetail() {
                 })}
               </div>
             )}
-            <button className="btn btn-light" onClick={() => openBooking(d)}>اضغط لحجز ميعاد</button>
+            {Number(d.book_enabled ?? 1) !== 0 && <button className="btn btn-light" onClick={() => openBooking(d)}>اضغط لحجز ميعاد</button>}
           </div>
           <div className="doc-hero-photo reveal"><Img src={d.profile_image || d.image} alt={d.name} /></div>
         </div>

@@ -87,7 +87,7 @@ function BulkUpload({ doctors, onClose, onDone }) {
 /* ---------- single doctor form ---------- */
 function DoctorForm({ row, specs, onClose, onSaved, notify }) {
   const isNew = !row.id;
-  const [v, setV] = useState({ status: 'publish', position: 0, featured: 0, stats: [], sections: [], image: '', ...row, specialty_ids: (row.specialties || []).map((s) => s.id) });
+  const [v, setV] = useState({ status: 'publish', position: 0, featured: 0, book_enabled: 1, stats: [], sections: [], image: '', ...row, specialty_ids: (row.specialties || []).map((s) => s.id) });
   const [busy, setBusy] = useState(false);
   const set = (k, val) => setV((s) => ({ ...s, [k]: val }));
 
@@ -97,7 +97,7 @@ function DoctorForm({ row, specs, onClose, onSaved, notify }) {
     try {
       const body = {
         name: v.name, slug: v.slug || slugify(v.name), specialty_summary: v.specialty_summary, image: v.image || null, profile_image: v.profile_image || null, avatar_image: v.avatar_image || null, bio: v.bio,
-        stats: v.stats, sections: v.sections, seo_description: v.seo_description, featured: v.featured ? 1 : 0,
+        stats: v.stats, sections: v.sections, seo_description: v.seo_description, featured: v.featured ? 1 : 0, book_enabled: v.book_enabled ? 1 : 0,
         position: Number(v.position) || 0, status: v.status, specialty_ids: v.specialty_ids,
       };
       if (isNew) await adminApi.create('doctors', body); else await adminApi.update('doctors', row.id, body);
@@ -137,6 +137,7 @@ function DoctorForm({ row, specs, onClose, onSaved, notify }) {
               <label className="grow"><span>الترتيب</span><input type="number" value={v.position} onChange={(e) => set('position', e.target.value)} /></label>
               <label className="grow"><span>الحالة</span><select value={v.status} onChange={(e) => set('status', e.target.value)}><option value="publish">منشور</option><option value="draft">مخفي</option></select></label>
               <label className="check"><input type="checkbox" checked={!!Number(v.featured)} onChange={(e) => set('featured', e.target.checked ? 1 : 0)} /><span>يظهر في الرئيسية</span></label>
+              <label className="check"><input type="checkbox" checked={Number(v.book_enabled ?? 1) !== 0} onChange={(e) => set('book_enabled', e.target.checked ? 1 : 0)} /><span>زر حجز استشارة</span></label>
             </div>
           </div>
         </div>
@@ -202,6 +203,7 @@ export default function DoctorsAdmin() {
               <b>{d.name}</b>
               <small>{d.specialty_summary}</small>
               {!!Number(d.featured) && <em>الرئيسية</em>}
+              {Number(d.book_enabled ?? 1) === 0 && <em className="nobook">بدون حجز</em>}
             </button>
           ))}
           {!shown.length && <p>لا يوجد أطباء مطابقون.</p>}

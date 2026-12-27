@@ -87,6 +87,8 @@ export const adminApi = {
   stats: () => api.get('/admin/stats').then((r) => r.data),
   homeDoctors: () => api.get('/admin/home-doctors').then((r) => r.data),
   saveHomeDoctors: (ids) => api.put('/admin/home-doctors', { ids }).then((r) => r.data),
+  specialtyDoctors: () => api.get('/admin/specialty-doctors').then((r) => r.data),
+  saveSpecialtyDoctors: (selection) => api.put('/admin/specialty-doctors', { selection }).then((r) => r.data),
   media: () => api.get('/admin/media').then((r) => r.data),
   deleteMedia: (path) => api.delete('/admin/media', { params: { path } }).then((r) => r.data),
   menus: () => api.get('/admin/menus').then((r) => r.data),

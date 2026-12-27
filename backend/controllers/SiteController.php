@@ -25,6 +25,9 @@ final class SiteController
             $page['testimonials'] = Testimonial::all("status = 'publish'", [], null, 12);
             $page['partners'] = Partner::all();
         }
+        if ($page['template'] === 'doctors') {
+            $page['specialty_doctors'] = Specialty::withDoctors();
+        }
         return $page;
     }
 
