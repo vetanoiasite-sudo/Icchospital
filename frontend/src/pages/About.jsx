@@ -1,4 +1,4 @@
-import GallerySlider from '../components/GallerySlider';
+import PhotoMarquee from '../components/PhotoMarquee';
 import { Link } from 'react-router-dom';
 import usePage from '../hooks/usePage';
 import PageState from '../components/PageState';
@@ -99,12 +99,7 @@ export default function About({ pageKey = 'about' }) {
             </div>
           </section>
 
-          <section className="section gallery">
-            <div className="container">
-              <SectionHead eyebrow={s.gallery.eyebrow} title={s.gallery.title} text={s.gallery.text} />
-              <GallerySlider images={s.gallery.images} label={s.gallery.title} />
-            </div>
-          </section>
+          <PhotoMarquee head={s.gallery} extra={s.gallery.images} padBottom />
 
         </>
       )}

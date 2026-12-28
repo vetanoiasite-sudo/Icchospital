@@ -1114,3 +1114,30 @@ a.service-card:hover .service-more, a.service-card:focus-visible .service-more {
 /* keep "عرض الملف" on the same line across a row: cards without a booking button reserve the space of one */
 .doctor-card.no-book { padding-bottom: 58px; }
 @media (max-width: 420px) { .doctor-card.no-book { padding-bottom: 54px; } }
+
+/* facility photo strip: full-width, two opposite-direction rows */
+.pmarquee-sec { padding: 96px 0 0; overflow: hidden; }
+.pmarquee-sec.pad-b { padding-bottom: 96px; }
+.pmarquee-sec .section-head { margin-bottom: 48px; }
+.pmarquee-rows { display: grid; gap: 16px; direction: ltr; }
+.pmarquee { overflow: hidden; }
+.pmarquee-track { display: flex; gap: 8px; padding-inline-end: 8px; width: max-content; margin: 0; list-style: none; animation: pmarquee 110s linear infinite; }
+.pmarquee.rev .pmarquee-track { animation-direction: reverse; }
+.pmarquee:hover .pmarquee-track { animation-play-state: paused; }
+.pmarquee li { flex: none; height: 320px; }
+.pmarquee img { height: 100%; width: auto; display: block; border-radius: 20px; object-fit: cover; }
+@keyframes pmarquee { to { transform: translateX(-50%); } }
+@media (max-width: 700px) { .pmarquee-sec { padding-top: 64px; } .pmarquee-sec.pad-b { padding-bottom: 64px; } .pmarquee-sec .section-head { margin-bottom: 32px; } .pmarquee-rows { gap: 10px; } .pmarquee li { height: 200px; } .pmarquee img { border-radius: 14px; } .pmarquee-track { animation-duration: 80s; } }
+@media (prefers-reduced-motion: reduce) { .pmarquee-track { animation: none; } }
+
+/* photo strip: click-to-open lightbox with prev/next arrows */
+.pm-open { display: block; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.pm-lb { position: fixed; inset: 0; z-index: 2000; background: rgba(8, 18, 34, .92); display: flex; align-items: center; justify-content: center; direction: ltr; padding: 56px 84px; animation: pm-fade .2s ease; }
+.pm-lb-img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.pm-lb-close { position: absolute; top: 16px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
+.pm-lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.pm-lb-nav:hover, .pm-lb-close:hover { background: rgba(255, 255, 255, .3); }
+.pm-lb-nav.prev { left: 20px; } .pm-lb-nav.next { right: 20px; }
+.pm-lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); color: #fff; font-size: 14px; opacity: .8; }
+@keyframes pm-fade { from { opacity: 0; } }
+@media (max-width: 700px) { .pm-lb { padding: 64px 12px; } .pm-lb-nav { width: 42px; height: 42px; top: auto; bottom: 14px; transform: none; } .pm-lb-nav.prev { left: 16px; } .pm-lb-nav.next { right: 16px; } }

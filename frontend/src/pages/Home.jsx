@@ -10,6 +10,7 @@ import Eyebrow from '../components/Eyebrow';
 import Icon from '../components/Icon';
 import Testimonials from '../components/Testimonials';
 import Partners from '../components/Partners';
+import PhotoMarquee from '../components/PhotoMarquee';
 import iconCath from '../assets/icons/service-cath.png';
 import iconSurgery from '../assets/icons/service-surgery.png';
 import iconCheckups from '../assets/icons/service-checkups.png';
@@ -123,6 +124,7 @@ export default function Home({ pageKey = 'home' }) {
             <Testimonials items={page.testimonials} />
           </section>
 
+          <PhotoMarquee />
           <Partners items={page.partners} title={s.partners.title} />
         </>
       )}
